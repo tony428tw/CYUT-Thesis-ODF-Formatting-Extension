@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    oor:name="Addons" oor:package="org.openoffice.Office">
+  <node oor:name="AddonUI">
+    <node oor:name="OfficeMenuBar">
+      <node oor:name="tw.edu.cyut.thesishelper.menu" oor:op="replace">
+        <prop oor:name="Title" oor:type="xs:string">
+          <value xml:lang="zh-TW">朝陽科大論文格式小幫手</value>
+          <value xml:lang="en-US">CYUT Thesis Helper</value>
+        </prop>
+        <node oor:name="Submenu">
+          <node oor:name="m01" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">一鍵套用論文格式</value>
+              <value xml:lang="en-US">Apply CYUT Thesis Format</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.ApplyCYUTThesisFormat?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m02" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">套用 APA7 參考文獻樣式</value>
+              <value xml:lang="en-US">Apply APA7 Reference Style</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.ApplyAPA7ReferenceStyle?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m03" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">插入論文章節骨架</value>
+              <value xml:lang="en-US">Insert Thesis Skeleton</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertThesisSkeleton?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m04" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">插入封面格式</value>
+              <value xml:lang="en-US">Insert Cover Page</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertCoverPage?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m05" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">插入書名頁格式</value>
+              <value xml:lang="en-US">Insert Title Page</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertTitlePage?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m06" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">插入表標題</value>
+              <value xml:lang="en-US">Insert Table Caption</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertTableCaption?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m07" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">插入圖標題</value>
+              <value xml:lang="en-US">Insert Figure Caption</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertFigureCaption?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m08" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">插入目錄</value>
+              <value xml:lang="en-US">Insert Table of Contents</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertTableOfContents?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+          <node oor:name="m09" oor:op="replace">
+            <prop oor:name="Title" oor:type="xs:string">
+              <value xml:lang="zh-TW">更新所有目錄</value>
+              <value xml:lang="en-US">Update All Indexes</value>
+            </prop>
+            <prop oor:name="URL" oor:type="xs:string">
+              <value>vnd.sun.star.script:CYUTThesisHelper.Module1.UpdateAllIndexes?language=Basic&amp;location=application</value>
+            </prop>
+            <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+            <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+          </node>
+        </node>
+      </node>
+    </node>
+    <node oor:name="OfficeToolBar">
+      <node oor:name="tw.edu.cyut.thesishelper.toolbar" oor:op="replace">
+        <node oor:name="t01" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="zh-TW">套用朝陽論文格式</value>
+            <value xml:lang="en-US">Apply CYUT Format</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>vnd.sun.star.script:CYUTThesisHelper.Module1.ApplyCYUTThesisFormat?language=Basic&amp;location=application</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+          <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+        </node>
+        <node oor:name="t02" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="zh-TW">APA7 參考文獻</value>
+            <value xml:lang="en-US">APA7 References</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>vnd.sun.star.script:CYUTThesisHelper.Module1.ApplyAPA7ReferenceStyle?language=Basic&amp;location=application</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+          <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+        </node>
+        <node oor:name="t03" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="zh-TW">插入封面</value>
+            <value xml:lang="en-US">Cover Page</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertCoverPage?language=Basic&amp;location=application</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+          <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+        </node>
+        <node oor:name="t04" oor:op="replace">
+          <prop oor:name="Title" oor:type="xs:string">
+            <value xml:lang="zh-TW">插入目錄</value>
+            <value xml:lang="en-US">TOC</value>
+          </prop>
+          <prop oor:name="URL" oor:type="xs:string">
+            <value>vnd.sun.star.script:CYUTThesisHelper.Module1.InsertTableOfContents?language=Basic&amp;location=application</value>
+          </prop>
+          <prop oor:name="Target" oor:type="xs:string"><value>_self</value></prop>
+          <prop oor:name="Context" oor:type="xs:string"><value>com.sun.star.text.TextDocument</value></prop>
+        </node>
+      </node>
+    </node>
+  </node>
+</oor:component-data>

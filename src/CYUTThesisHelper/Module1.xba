@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE script:module PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "module.dtd">
+<script:module xmlns:script="http://openoffice.org/2000/script" script:name="Module1" script:language="StarBasic"><![CDATA[
+Option Explicit
+
+Const CM_2_5 As Long = 2500
+Const CM_3_0 As Long = 3000
+Const FONT_CJK As String = "標楷體"
+Const FONT_LATIN As String = "Times New Roman"
+
+Sub ApplyCYUTThesisFormat()
+    Dim doc As Object
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    ApplyPageSetup(doc)
+    CreateOrUpdateParagraphStyles(doc)
+    CreateOrUpdateCharacterStyles(doc)
+
+    MsgBox "已套用朝陽科大論文版面設定，並建立常用段落樣式、圖表標題樣式與 APA7 參考文獻樣式。" & Chr(10) & _
+           "請至「樣式」面板選用：CYUT 本文、CYUT 章標題、CYUT 表標題、CYUT 圖標題、APA7 參考文獻。", _
+           64, "朝陽科大論文格式小幫手"
+End Sub
+
+Sub ApplyAPA7ReferenceStyle()
+    Dim doc As Object
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    CreateOrUpdateParagraphStyles(doc)
+    ApplyParagraphStyleToSelection(doc, "APA7 參考文獻")
+    MsgBox "已將目前選取段落套用為 APA7 參考文獻樣式。", 64, "朝陽科大論文格式小幫手"
+End Sub
+
+Sub InsertThesisSkeleton()
+    Dim doc As Object, text As Object, cursor As Object
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    ApplyCYUTThesisFormat()
+    text = doc.Text
+    cursor = doc.CurrentController.ViewCursor
+
+    InsertStyledParagraph text, cursor, "中文摘要", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "關鍵詞：", "CYUT 本文"
+    InsertStyledParagraph text, cursor, "Abstract", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "Keywords:", "CYUT 本文"
+    InsertStyledParagraph text, cursor, "目錄", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "第一章 緒論", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "第一節 研究背景與動機", "CYUT 節標題"
+    InsertStyledParagraph text, cursor, "第二章 文獻探討", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "第三章 研究方法", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "第四章 研究結果與討論", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "第五章 結論與建議", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "參考文獻", "CYUT 章標題"
+    InsertStyledParagraph text, cursor, "Author, A. A. (2026). Title of work. Publisher or Journal, 1(1), 1-10. https://doi.org/xxxxx", "APA7 參考文獻"
+End Sub
+
+Sub InsertCoverPage()
+    Dim doc As Object, text As Object, cursor As Object
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    ApplyPageSetup(doc)
+    CreateOrUpdateParagraphStyles(doc)
+    text = doc.Text
+    cursor = doc.CurrentController.ViewCursor
+
+    InsertStyledParagraph text, cursor, "朝陽科技大學", "CYUT 封面校系名稱"
+    InsertStyledParagraph text, cursor, "系所全名", "CYUT 封面校系名稱"
+    InsertBlankParagraphs text, cursor, 2
+    InsertStyledParagraph text, cursor, "碩士論文", "CYUT 封面校系名稱"
+    InsertBlankParagraphs text, cursor, 2
+    InsertStyledParagraph text, cursor, "中文論文題目", "CYUT 封面題名"
+    InsertStyledParagraph text, cursor, "English Thesis Title", "CYUT 封面題名"
+    InsertBlankParagraphs text, cursor, 5
+    InsertStyledParagraph text, cursor, "指導教授：○ ○ ○ 博士", "CYUT 封面題名"
+    InsertStyledParagraph text, cursor, "研究生：○ ○ ○", "CYUT 封面題名"
+    InsertBlankParagraphs text, cursor, 3
+    InsertStyledParagraph text, cursor, "中華民國 114 年 2 月", "CYUT 封面題名"
+    InsertPageBreak doc
+End Sub
+
+Sub InsertTitlePage()
+    Dim doc As Object, text As Object, cursor As Object
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    ApplyPageSetup(doc)
+    CreateOrUpdateParagraphStyles(doc)
+    text = doc.Text
+    cursor = doc.CurrentController.ViewCursor
+
+    InsertStyledParagraph text, cursor, "朝陽科技大學系所全名", "CYUT 書名頁校系名稱"
+    InsertStyledParagraph text, cursor, "Department Name", "CYUT 書名頁校系名稱"
+    InsertStyledParagraph text, cursor, "Chaoyang University of Technology", "CYUT 書名頁校系名稱"
+    InsertBlankParagraphs text, cursor, 2
+    InsertStyledParagraph text, cursor, "碩士論文", "CYUT 書名頁校系名稱"
+    InsertStyledParagraph text, cursor, "Thesis for the Degree of Master", "CYUT 書名頁校系名稱"
+    InsertBlankParagraphs text, cursor, 2
+    InsertStyledParagraph text, cursor, "中文論文題目", "CYUT 書名頁題名"
+    InsertStyledParagraph text, cursor, "English Thesis Title", "CYUT 書名頁題名"
+    InsertBlankParagraphs text, cursor, 4
+    InsertStyledParagraph text, cursor, "指導教授：○ ○ ○ (English Name)", "CYUT 書名頁題名"
+    InsertStyledParagraph text, cursor, "研究生：○ ○ ○ (English Name)", "CYUT 書名頁題名"
+    InsertBlankParagraphs text, cursor, 3
+    InsertStyledParagraph text, cursor, "中華民國 114 年 2 月", "CYUT 書名頁題名"
+    InsertStyledParagraph text, cursor, "February, 2025", "CYUT 書名頁題名"
+    InsertPageBreak doc
+End Sub
+
+Sub InsertTableCaption()
+    InsertCaptionWithStyle "表", "CYUT 表標題"
+End Sub
+
+Sub InsertFigureCaption()
+    InsertCaptionWithStyle "圖", "CYUT 圖標題"
+End Sub
+
+Sub InsertTableOfContents()
+    Dim doc As Object, text As Object, cursor As Object, toc As Object
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    CreateOrUpdateParagraphStyles(doc)
+    text = doc.Text
+    cursor = doc.CurrentController.ViewCursor
+
+    On Error GoTo TocFallback
+    toc = doc.createInstance("com.sun.star.text.ContentIndex")
+    toc.Title = "目錄"
+    toc.CreateFromOutline = True
+    toc.Level = 3
+    text.insertTextContent(cursor, toc, False)
+    toc.update()
+    MsgBox "已插入目錄。若章節有異動，請使用「更新所有目錄」。", 64, "朝陽科大論文格式小幫手"
+    Exit Sub
+
+TocFallback:
+    InsertStyledParagraph text, cursor, "目錄", "CYUT 章標題"
+    MsgBox "此 LibreOffice 環境無法由巨集直接建立內容索引；已插入「目錄」標題。請使用 Writer 內建「插入 > 目錄與索引」建立目錄。", 48, "朝陽科大論文格式小幫手"
+End Sub
+
+Sub UpdateAllIndexes()
+    Dim doc As Object, indexes As Object, i As Long
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    indexes = doc.getDocumentIndexes()
+    For i = 0 To indexes.getCount() - 1
+        indexes.getByIndex(i).update()
+    Next i
+    MsgBox "已更新文件中的目錄與索引。", 64, "朝陽科大論文格式小幫手"
+End Sub
+
+Function IsWriterDocument(doc As Object) As Boolean
+    On Error GoTo NotWriter
+    IsWriterDocument = doc.SupportsService("com.sun.star.text.TextDocument")
+    Exit Function
+NotWriter:
+    IsWriterDocument = False
+End Function
+
+Sub ApplyPageSetup(doc As Object)
+    Dim families As Object, pageStyles As Object, style As Object
+    families = doc.StyleFamilies
+    pageStyles = families.getByName("PageStyles")
+    style = pageStyles.getByName("Standard")
+
+    style.Width = 21000
+    style.Height = 29700
+    style.TopMargin = CM_3_0
+    style.LeftMargin = CM_2_5
+    style.RightMargin = CM_2_5
+    style.BottomMargin = CM_2_5
+    style.FooterIsOn = True
+    style.FooterHeight = 700
+    style.FooterBodyDistance = 300
+
+    SetupCenteredPageNumber doc, style
+End Sub
+
+Sub SetupCenteredPageNumber(doc As Object, pageStyle As Object)
+    On Error GoTo IgnoreFooter
+    Dim footerText As Object, footerCursor As Object, field As Object
+    footerText = pageStyle.FooterText
+    footerText.String = ""
+    footerCursor = footerText.createTextCursor()
+    footerCursor.ParaAdjust = com.sun.star.style.ParagraphAdjust.CENTER
+    field = doc.createInstance("com.sun.star.text.TextField.PageNumber")
+    footerText.insertTextContent(footerCursor, field, False)
+IgnoreFooter:
+End Sub
+
+Sub CreateOrUpdateParagraphStyles(doc As Object)
+    Dim styles As Object
+    styles = doc.StyleFamilies.getByName("ParagraphStyles")
+
+    SetupBodyStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 本文")
+    SetupTitleStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 封面校系名稱"), 24, True
+    SetupTitleStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 封面題名"), 18, True
+    SetupTitleStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 書名頁校系名稱"), 20, True
+    SetupTitleStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 書名頁題名"), 16, True
+    SetupChapterStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 章標題")
+    SetupSectionStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 節標題")
+    SetupCaptionStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 表標題"), "table"
+    SetupCaptionStyle GetOrCreateParagraphStyle(doc, styles, "CYUT 圖標題"), "figure"
+    SetupAPA7Style GetOrCreateParagraphStyle(doc, styles, "APA7 參考文獻")
+
+    On Error Resume Next
+    SetupBodyStyle styles.getByName("Standard")
+    SetupBodyStyle styles.getByName("Text body")
+    On Error GoTo 0
+End Sub
+
+Function GetOrCreateParagraphStyle(doc As Object, styles As Object, styleName As String) As Object
+    If styles.hasByName(styleName) Then
+        GetOrCreateParagraphStyle = styles.getByName(styleName)
+    Else
+        Dim style As Object
+        style = doc.createInstance("com.sun.star.style.ParagraphStyle")
+        styles.insertByName(styleName, style)
+        GetOrCreateParagraphStyle = style
+    End If
+End Function
+
+Sub SetupBaseTextStyle(style As Object, size As Double)
+    style.CharFontNameAsian = FONT_CJK
+    style.CharFontName = FONT_LATIN
+    style.CharFontNameComplex = FONT_LATIN
+    style.CharHeightAsian = size
+    style.CharHeight = size
+    style.CharHeightComplex = size
+    style.CharWeightAsian = com.sun.star.awt.FontWeight.NORMAL
+    style.CharWeight = com.sun.star.awt.FontWeight.NORMAL
+    style.CharWeightComplex = com.sun.star.awt.FontWeight.NORMAL
+End Sub
+
+Sub SetupBodyStyle(style As Object)
+    Dim lineSpacing As New com.sun.star.style.LineSpacing
+    SetupBaseTextStyle style, 14
+    lineSpacing.Mode = 0
+    lineSpacing.Height = 150
+    style.ParaLineSpacing = lineSpacing
+    style.ParaTopMargin = 0
+    style.ParaBottomMargin = 0
+    style.ParaAdjust = com.sun.star.style.ParagraphAdjust.BLOCK
+End Sub
+
+Sub SetupTitleStyle(style As Object, size As Double, centered As Boolean)
+    Dim lineSpacing As New com.sun.star.style.LineSpacing
+    SetupBaseTextStyle style, size
+    lineSpacing.Mode = 0
+    lineSpacing.Height = 150
+    style.ParaLineSpacing = lineSpacing
+    style.ParaTopMargin = 0
+    style.ParaBottomMargin = 500
+    If centered Then
+        style.ParaAdjust = com.sun.star.style.ParagraphAdjust.CENTER
+    Else
+        style.ParaAdjust = com.sun.star.style.ParagraphAdjust.BLOCK
+    End If
+End Sub
+
+Sub SetupChapterStyle(style As Object)
+    SetupTitleStyle style, 18, True
+    style.CharWeightAsian = com.sun.star.awt.FontWeight.BOLD
+    style.CharWeight = com.sun.star.awt.FontWeight.BOLD
+    style.CharWeightComplex = com.sun.star.awt.FontWeight.BOLD
+    style.ParaTopMargin = 700
+    style.ParaBottomMargin = 500
+End Sub
+
+Sub SetupSectionStyle(style As Object)
+    SetupTitleStyle style, 16, False
+    style.CharWeightAsian = com.sun.star.awt.FontWeight.BOLD
+    style.CharWeight = com.sun.star.awt.FontWeight.BOLD
+    style.CharWeightComplex = com.sun.star.awt.FontWeight.BOLD
+    style.ParaTopMargin = 400
+    style.ParaBottomMargin = 250
+End Sub
+
+Sub SetupCaptionStyle(style As Object, captionType As String)
+    Dim lineSpacing As New com.sun.star.style.LineSpacing
+    SetupBaseTextStyle style, 12
+    lineSpacing.Mode = 0
+    lineSpacing.Height = 150
+    style.ParaLineSpacing = lineSpacing
+    style.ParaTopMargin = 200
+    style.ParaBottomMargin = 200
+    style.ParaAdjust = com.sun.star.style.ParagraphAdjust.CENTER
+    If captionType = "table" Then
+        style.ParaKeepTogether = True
+    End If
+End Sub
+
+Sub SetupAPA7Style(style As Object)
+    Dim lineSpacing As New com.sun.star.style.LineSpacing
+    SetupBaseTextStyle style, 12
+    lineSpacing.Mode = 0
+    lineSpacing.Height = 200
+    style.ParaLineSpacing = lineSpacing
+    style.ParaLeftMargin = 1270
+    style.ParaFirstLineIndent = -1270
+    style.ParaTopMargin = 0
+    style.ParaBottomMargin = 0
+    style.ParaAdjust = com.sun.star.style.ParagraphAdjust.LEFT
+End Sub
+
+Sub CreateOrUpdateCharacterStyles(doc As Object)
+    Dim styles As Object, style As Object
+    styles = doc.StyleFamilies.getByName("CharacterStyles")
+    If styles.hasByName("CYUT 英文數字") Then
+        style = styles.getByName("CYUT 英文數字")
+    Else
+        style = doc.createInstance("com.sun.star.style.CharacterStyle")
+        styles.insertByName("CYUT 英文數字", style)
+    End If
+    style.CharFontName = FONT_LATIN
+    style.CharFontNameAsian = FONT_LATIN
+    style.CharFontNameComplex = FONT_LATIN
+    style.CharHeight = 14
+    style.CharHeightAsian = 14
+    style.CharHeightComplex = 14
+End Sub
+
+Sub InsertCaptionWithStyle(prefix As String, styleName As String)
+    Dim doc As Object, text As Object, cursor As Object, captionText As String, nextNumber As Long
+    doc = ThisComponent
+    If Not IsWriterDocument(doc) Then
+        MsgBox "請先開啟 LibreOffice Writer / ODF 文字文件。", 48, "朝陽科大論文格式小幫手"
+        Exit Sub
+    End If
+
+    CreateOrUpdateParagraphStyles(doc)
+    nextNumber = CountExistingCaptions(doc, prefix) + 1
+    captionText = InputBox("請輸入標題文字：", "插入" & prefix & "標題", prefix & " " & nextNumber & " 標題")
+    If captionText = "" Then Exit Sub
+
+    text = doc.Text
+    cursor = doc.CurrentController.ViewCursor
+    InsertStyledParagraph text, cursor, captionText, styleName
+End Sub
+
+Function CountExistingCaptions(doc As Object, prefix As String) As Long
+    On Error GoTo Done
+    Dim enumParagraphs As Object, para As Object, value As String, n As Long
+    enumParagraphs = doc.Text.createEnumeration()
+    n = 0
+    Do While enumParagraphs.hasMoreElements()
+        para = enumParagraphs.nextElement()
+        value = para.String
+        If Left(value, Len(prefix) + 1) = prefix & " " Then
+            n = n + 1
+        End If
+    Loop
+    CountExistingCaptions = n
+    Exit Function
+Done:
+    CountExistingCaptions = 0
+End Function
+
+Sub InsertBlankParagraphs(text As Object, cursor As Object, count As Long)
+    Dim i As Long
+    For i = 1 To count
+        text.insertControlCharacter cursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False
+    Next i
+End Sub
+
+Sub InsertPageBreak(doc As Object)
+    On Error Resume Next
+    Dim dispatcher As Object, frame As Object
+    dispatcher = createUnoService("com.sun.star.frame.DispatchHelper")
+    frame = doc.CurrentController.Frame
+    dispatcher.executeDispatch(frame, ".uno:InsertPagebreak", "", 0, Array())
+    On Error GoTo 0
+End Sub
+
+Sub ApplyParagraphStyleToSelection(doc As Object, styleName As String)
+    On Error GoTo UseCursor
+    Dim selections As Object, i As Long
+    selections = doc.CurrentController.getSelection()
+    For i = 0 To selections.getCount() - 1
+        selections.getByIndex(i).ParaStyleName = styleName
+    Next i
+    Exit Sub
+UseCursor:
+    doc.CurrentController.ViewCursor.ParaStyleName = styleName
+End Sub
+
+Sub InsertStyledParagraph(text As Object, cursor As Object, value As String, styleName As String)
+    text.insertString cursor, value, False
+    cursor.ParaStyleName = styleName
+    text.insertControlCharacter cursor, com.sun.star.text.ControlCharacter.PARAGRAPH_BREAK, False
+End Sub
+]]></script:module>

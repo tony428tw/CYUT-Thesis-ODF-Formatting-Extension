@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0">
+  <manifest:file-entry manifest:full-path="description.xml" manifest:media-type="text/xml"/>
+  <manifest:file-entry manifest:full-path="Addons.xcu" manifest:media-type="application/vnd.sun.star.configuration-data"/>
+  <manifest:file-entry manifest:full-path="CYUTThesisHelper/" manifest:media-type="application/vnd.sun.star.basic-library"/>
+  <manifest:file-entry manifest:full-path="CYUTThesisHelper/script.xlb" manifest:media-type="text/xml"/>
+  <manifest:file-entry manifest:full-path="CYUTThesisHelper/dialog.xlb" manifest:media-type="text/xml"/>
+  <manifest:file-entry manifest:full-path="CYUTThesisHelper/Module1.xba" manifest:media-type="application/vnd.sun.star.basic-module"/>
+</manifest:manifest>

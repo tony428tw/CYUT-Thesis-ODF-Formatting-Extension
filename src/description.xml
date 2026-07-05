@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description
+    xmlns="http://openoffice.org/extensions/description/2006"
+    xmlns:d="http://openoffice.org/extensions/description/2006"
+    xmlns:xlink="http://www.w3.org/1999/xlink">
+  <identifier value="tw.edu.cyut.thesishelper"/>
+  <version value="0.1.0"/>
+  <display-name>
+    <name lang="zh-TW">朝陽科大論文格式小幫手</name>
+    <name lang="en">CYUT Thesis Format Helper</name>
+  </display-name>
+  <publisher>
+    <name xlink:href="https://www.cyut.edu.tw/" lang="zh-TW">朝陽科技大學論文格式小幫手</name>
+  </publisher>
+  <extension-description>
+    <src xlink:href="description/description_zh_TW.txt" lang="zh-TW"/>
+  </extension-description>
+  <dependencies>
+    <OpenOffice.org-minimal-version value="4.1" d:name="LibreOffice 4.1 or newer"/>
+  </dependencies>
+</description>
